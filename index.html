@@ -76,4 +76,82 @@
       </p>
 
       <!-- Optional Form Video Drawer -->
-      <div class="
+      <div class="video-drawer">
+        <button type="button" class="video-toggle-btn mono" id="video-toggle-btn" aria-expanded="false">
+          + WATCH FORM CLIP
+        </button>
+        <div class="video-frame-wrap" id="video-frame-wrap" hidden>
+          <iframe
+            id="quest-video-iframe"
+            title="Exercise Form Demonstration"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+
+      <div class="quest-reward-bar">
+        <span class="reward-label">COMPLETION YIELD</span>
+        <span class="reward-value mono" id="quest-reward-text">+12 CURSED ENERGY</span>
+      </div>
+
+      <!-- Strictly 2 CTAs Max -->
+      <div class="cta-group">
+        <button class="btn btn-secondary" id="reroll-btn">Reroll Directive</button>
+        <button class="btn btn-primary" id="complete-btn">Complete Directive</button>
+      </div>
+    </section>
+
+    <!-- Rebirth Panel (Only visible at Level 50) -->
+    <section class="rebirth-panel" id="rebirth-panel" hidden>
+      <div class="rebirth-content">
+        <h3>Maximum Level Reached — Binding Vow Available</h3>
+        <p>You have reached Special Grade (Level 50). Enter a Binding Vow to reset your level to 0, unlock harder volume multipliers across all 250 directives, and permanently increase your Rebirth rank.</p>
+      </div>
+      <button class="btn btn-primary" id="rebirth-btn">Initiate Rebirth</button>
+    </section>
+
+    <!-- Drop Chances Footer Table (Immersion) -->
+    <section class="drop-rates-section">
+      <div class="section-header">
+        <h3>Cursed Object Drop Probabilities</h3>
+        <span class="mono muted">CURRENT GRADE MULTIPLIER: <span id="drop-tier-label">TIER 0</span></span>
+      </div>
+      <div class="drop-grid">
+        <div class="drop-row">
+          <span class="drop-name">Cursed Energy Residue</span>
+          <span class="drop-rate mono" id="drop-common">65.0%</span>
+        </div>
+        <div class="drop-row">
+          <span class="drop-name">Grade 2 Cursed Tool Fragment</span>
+          <span class="drop-rate mono" id="drop-uncommon">24.0%</span>
+        </div>
+        <div class="drop-row">
+          <span class="drop-name">Reverse Cursed Technique Scroll</span>
+          <span class="drop-rate mono" id="drop-rare">8.5%</span>
+        </div>
+        <div class="drop-row">
+          <span class="drop-name">Black Flash Core</span>
+          <span class="drop-rate mono" id="drop-epic">2.4%</span>
+        </div>
+        <div class="drop-row">
+          <span class="drop-name accent-text">Sukuna Finger Relic</span>
+          <span class="drop-rate mono accent-text" id="drop-special">0.1%</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="muted">Equipment Pool: Barbell, Resistance Bands, Bodyweight</span>
+      <button class="text-reset-btn" id="reset-progress-btn">Reset Save Data</button>
+    </div>
+  </footer>
+
+  <script src="workouts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
