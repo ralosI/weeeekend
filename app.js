@@ -1,8 +1,20 @@
 (function () {
   // Game Constants
-  const CE_PER_LEVEL = 100; // 10 to 20 CE per quest = 5 to 10 quests per level
+  const CE_PER_LEVEL = 100;
   const MAX_LEVEL = 50;
   const STORAGE_KEY = "jjk_conditioning_save_v1";
+
+  // Curated short-form YouTube tutorial IDs for specialized movements
+  const CURATED_CLIPS = [
+    { match: /pallof press/i, id: "y1fOBVtANdM" },
+    { match: /rollout/i, id: "ndc391RFNUM" },
+    { match: /l-sit|v-sit/i, id: "a4qGW79QtrE" },
+    { match: /dragon flag/i, id: "yFiNw9EsJfI" },
+    { match: /nordic/i, id: "0ia97P5konQ" },
+    { match: /bulgarian split squat/i, id: "or1frhkjBDc" },
+    { match: /pike push-up|handstand push-up/i, id: "89-8waE2XKI" },
+    { match: /jm press/i, id: "jmgz4ILVveM" }
+  ];
 
   // Default State
   let state = {
@@ -28,6 +40,11 @@
   const questNotesText = document.getElementById("quest-notes-text");
   const questRewardText = document.getElementById("quest-reward-text");
 
+  // Video Drawer Elements
+  const videoToggleBtn = document.getElementById("video-toggle-btn");
+  const videoFrameWrap = document.getElementById("video-frame-wrap");
+  const questVideoIframe = document.getElementById("quest-video-iframe");
+
   const rerollBtn = document.getElementById("reroll-btn");
   const completeBtn = document.getElementById("complete-btn");
   const rebirthPanel = document.getElementById("rebirth-panel");
@@ -43,7 +60,6 @@
   const dropEpic = document.getElementById("drop-epic");
   const dropSpecial = document.getElementById("drop-special");
 
-  // Load saved data
   function loadState() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -55,7 +71,6 @@
     }
   }
 
-  // Save data
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -64,13 +79,11 @@
     }
   }
 
-  // Calculate current level (0 to 50)
   function getLevel() {
     const rawLevel = Math.floor(state.totalCE / CE_PER_LEVEL);
     return Math.min(rawLevel, MAX_LEVEL);
   }
 
-  // Determine Sorcerer Grade & Workout Difficulty Tier (1–5)
   function getGradeInfo(level) {
     if (level >= 50) return { title: "SPECIAL GRADE", tier: 5 };
     if (level >= 40) return { title: "GRADE 1", tier: 5 };
@@ -80,18 +93,43 @@
     return { title: "UNGRADED", tier: 1 };
   }
 
-  // Scale workout volume/reps when player has Rebirths
   function formatScaledTask(workoutObj, rebirthCount) {
     if (rebirthCount === 0) {
       return workoutObj.task;
     }
-    // Increase base rep/time volume by 20% per rebirth
     const multiplier = 1 + rebirthCount * 0.2;
     const scaledVal = Math.ceil(workoutObj.baseVal * multiplier);
     return workoutObj.task.replace(String(workoutObj.baseVal), String(scaledVal));
   }
 
-  // Generate a random quest from the current category & grade tier
+  // Extract clean exercise name from directive string for video lookup
+  function extractExerciseName(rawTask) {
+    return rawTask
+      .replace(/^(Do|Hold)\s+(a\s+|an\s+)?(\d+\s+sets\s+of\s+\d+\s+)?/i, "")
+      .replace(/\s+for\s+\d+\s+seconds.*$/i, "")
+      .replace(/\s*\(.*?\)/g, "")
+      .trim();
+  }
+
+  // Build embed URL (uses curated ID if matched, otherwise embeds YouTube search results)
+  function getEmbedUrl(rawTask) {
+    for (const clip of CURATED_CLIPS) {
+      if (clip.match.test(rawTask)) {
+        return `https://www.youtube-nocookie.com/embed/${clip.id}?rel=0`;
+      }
+    }
+    const cleanName = extractExerciseName(rawTask);
+    const query = encodeURIComponent(`${cleanName} exercise proper form short`);
+    return `https://www.youtube-nocookie.com/embed?listType=search&list=${query}&rel=0`;
+  }
+
+  function closeVideoDrawer() {
+    videoFrameWrap.hidden = true;
+    questVideoIframe.src = "";
+    videoToggleBtn.setAttribute("aria-expanded", "false");
+    videoToggleBtn.textContent = "+ WATCH FORM CLIP";
+  }
+
   function generateQuest(avoidSameTask = true) {
     const level = getLevel();
     const { tier } = getGradeInfo(level);
@@ -108,8 +146,6 @@
       selected.task === state.currentQuest.rawTask
     );
 
-    // Hard progression: 10 to 20 CE per workout (requires 5-10 workouts per level)
-    // Higher tiers give slightly higher base within that strict bracket
     const minCE = 10 + (tier - 1);
     const maxCE = 15 + tier;
     const ceReward = Math.floor(Math.random() * (maxCE - minCE + 1)) + minCE;
@@ -128,7 +164,6 @@
     renderQuest();
   }
 
-  // Update Drop Chances based on Grade & Rebirths
   function renderDropRates(tier) {
     const bonus = state.rebirths * 0.5;
     const special = (0.1 * tier + bonus * 0.2).toFixed(1);
@@ -148,11 +183,11 @@
     dropSpecial.textContent = `${special}%`;
   }
 
-  // Render Quest Card
   function renderQuest() {
     if (!state.currentQuest) return;
     const q = state.currentQuest;
 
+    closeVideoDrawer();
     questCategoryLabel.textContent = `${q.category.toUpperCase()} // TIER ${q.tier} DIRECTIVE`;
     questEquipmentLabel.textContent = q.eq;
     questDirectiveText.textContent = `${q.formattedTask} for ${q.ceReward} Cursed Energy.`;
@@ -160,7 +195,6 @@
     questRewardText.textContent = `+${q.ceReward} CURSED ENERGY`;
   }
 
-  // Render Header, Progress Bar, and Rebirth State
   function renderUI() {
     const level = getLevel();
     const { title, tier } = getGradeInfo(level);
@@ -170,7 +204,9 @@
 
     if (state.rebirths > 0) {
       rebirthContainer.hidden = false;
-      rebirthDisplay.textContent = `I`.repeat(Math.min(state.rebirths, 5)) + (state.rebirths > 5 ? ` (${state.rebirths})` : "");
+      rebirthDisplay.textContent =
+        "I".repeat(Math.min(state.rebirths, 5)) +
+        (state.rebirths > 5 ? ` (${state.rebirths})` : "");
     } else {
       rebirthContainer.hidden = true;
     }
@@ -189,7 +225,6 @@
       rebirthPanel.hidden = true;
     }
 
-    // Highlight active nav tab
     navTabs.forEach((tab) => {
       tab.classList.toggle("active", tab.dataset.category === state.activeCategory);
     });
@@ -197,14 +232,27 @@
     renderDropRates(tier);
   }
 
-  // Event: Complete Quest
+  // Toggle Form Video Drawer
+  videoToggleBtn.addEventListener("click", () => {
+    if (!state.currentQuest) return;
+    const isHidden = videoFrameWrap.hidden;
+
+    if (isHidden) {
+      questVideoIframe.src = getEmbedUrl(state.currentQuest.rawTask);
+      videoFrameWrap.hidden = false;
+      videoToggleBtn.setAttribute("aria-expanded", "true");
+      videoToggleBtn.textContent = "− HIDE FORM CLIP";
+    } else {
+      closeVideoDrawer();
+    }
+  });
+
   completeBtn.addEventListener("click", () => {
     if (!state.currentQuest) return;
 
     const maxCE = MAX_LEVEL * CE_PER_LEVEL;
     state.totalCE = Math.min(state.totalCE + state.currentQuest.ceReward, maxCE);
 
-    // Subtle visual confirmation cue
     questCard.classList.add("flash-complete");
     setTimeout(() => questCard.classList.remove("flash-complete"), 250);
 
@@ -212,12 +260,10 @@
     generateQuest(true);
   });
 
-  // Event: Reroll Quest
   rerollBtn.addEventListener("click", () => {
     generateQuest(true);
   });
 
-  // Event: Category Navigation
   navTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       const selectedCat = tab.dataset.category;
@@ -229,7 +275,6 @@
     });
   });
 
-  // Event: Rebirth (Binding Vow)
   rebirthBtn.addEventListener("click", () => {
     if (getLevel() < MAX_LEVEL) return;
 
@@ -239,7 +284,6 @@
     generateQuest(false);
   });
 
-  // Event: Reset Save Data
   resetProgressBtn.addEventListener("click", () => {
     if (confirm("Reset all Cursed Energy, Grades, and Rebirths?")) {
       state = {
@@ -254,7 +298,6 @@
     }
   });
 
-  // Initialize App
   loadState();
   renderUI();
   if (!state.currentQuest || state.currentQuest.category !== state.activeCategory) {
