@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jujutsu Conditioning — Cursed Energy Training</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <h1>JUJUTSU CONDITIONING</h1>
+      </div>
+      <div class="player-telemetry">
+        <div class="telemetry-item">
+          <span class="label">GRADE</span>
+          <span class="value" id="grade-display">UNGRADED</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="label">LEVEL</span>
+          <span class="value mono" id="level-display">00 / 50</span>
+        </div>
+        <div class="telemetry-item" id="rebirth-container" hidden>
+          <span class="label">REBIRTH</span>
+          <span class="value mono accent-text" id="rebirth-display">0</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Cursed Energy Progress Bar -->
+    <div class="progress-track">
+      <div class="progress-fill" id="ce-progress-bar" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav class="category-nav" aria-label="Muscle Group Selection">
+    <div class="container nav-inner">
+      <button class="nav-tab active" data-category="abs">Abs</button>
+      <button class="nav-tab" data-category="arms">Arms</button>
+      <button class="nav-tab" data-category="legs">Legs</button>
+      <button class="nav-tab" data-category="chest">Chest</button>
+      <button class="nav-tab" data-category="shoulders">Shoulders</button>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    
+    <!-- Status & Benefits Overview -->
+    <section class="status-strip">
+      <p class="benefit-copy">Complete home, barbell, and resistance band directives to accumulate Cursed Energy and advance your Sorcerer Grade.</p>
+      <div class="ce-readout mono">
+        <span id="ce-current">0</span> / <span id="ce-needed">100</span> CE to next level
+      </div>
+    </section>
+
+    <!-- Primary Quest Card -->
+    <section class="quest-card" id="quest-card">
+      <div class="quest-header">
+        <span class="quest-category mono" id="quest-category-label">ABS // TIER 1 DIRECTIVE</span>
+        <span class="quest-equipment mono" id="quest-equipment-label">BODYWEIGHT</span>
+      </div>
+
+      <h2 class="quest-directive" id="quest-directive-text">
+        Loading directive...
+      </h2>
+
+      <p class="quest-notes" id="quest-notes-text">
+        Maintain strict form and controlled tempo throughout every repetition.
+      </p>
+
+      <div class="quest-reward-bar">
+        <span class="reward-label">COMPLETION YIELD</span>
+        <span class="reward-value mono" id="quest-reward-text">+12 CURSED ENERGY</span>
+      </div>
+
+      <!-- Strictly 2 CTAs Max -->
+      <div class="cta-group">
+        <button class="btn btn-secondary" id="reroll-btn">Reroll Directive</button>
+        <button class="btn btn-primary" id="complete-btn">Complete Directive</button>
+      </div>
+    </section>
+
+    <!-- Rebirth Panel (Only visible at Level 50) -->
+    <section class="rebirth-panel" id="rebirth-panel" hidden>
+      <div class="rebirth-content">
+        <h3>Maximum Level Reached — Binding Vow Available</h3>
+        <p>You have reached Special Grade (Level 50). Enter a Binding Vow to reset your level to 0, unlock harder volume multipliers across all 250 directives, and permanently increase your Rebirth rank.</p>
+      </div>
+      <button class="btn btn-primary" id="rebirth-btn">Initiate Rebirth</button>
+    </section>
+
+    <!-- Drop Chances Footer Table (Immersion) -->
+    <section class="drop-rates-section">
+      <div class="section-header">
+        <h3>Cursed Object Drop Probabilities</h3>
+        <span class="mono muted">CURRENT GRADE MULTIPLIER: <span id="drop-tier-label">TIER 0</span></span>
+      </div>
+      <div class="drop-grid">
+        <div class="drop-row">
+          <span class="drop-name">Cursed Energy Residue</span>
+          <span class="drop-rate mono" id="drop-common">65.0%</span>
+        </div>
+        <div class="drop-row">
+          <span class="drop-name">Grade 2 Cursed Tool Fragment</span>
+          <span class="drop-rate mono" id="drop-uncommon">24.0%</span>
+        </div>
+        <div class="drop-row">
+          <span class="drop-name">Reverse Cursed Technique Scroll</span>
+          <span class="drop-rate mono" id="drop-rare">8.5%</span>
+        </div>
+        <div class="drop-row">
+          <span class="drop-name">Black Flash Core</span>
+          <span class="drop-rate mono" id="drop-epic">2.4%</span>
+        </div>
+        <div class="drop-row">
+          <span class="drop-name accent-text">Sukuna Finger Relic</span>
+          <span class="drop-rate mono accent-text" id="drop-special">0.1%</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="muted">Equipment Pool: Barbell, Resistance Bands, Bodyweight</span>
+      <button class="text-reset-btn" id="reset-progress-btn">Reset Save Data</button>
+    </div>
+  </footer>
+
+  <script src="workouts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
