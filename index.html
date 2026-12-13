@@ -60,57 +60,97 @@
       </div>
     </section>
 
-    <!-- Primary Quest Card -->
-    <section class="quest-card" id="quest-card">
-      <div class="quest-header">
-        <span class="quest-category mono" id="quest-category-label">ABS // TIER 1 DIRECTIVE</span>
-        <span class="quest-equipment mono" id="quest-equipment-label">BODYWEIGHT</span>
+    <!-- Main Workspace: Quest Column + Side Motivation Column -->
+    <div class="workspace-grid">
+      <div class="quest-column">
+        <!-- Primary Quest Card -->
+        <section class="quest-card" id="quest-card">
+          <div class="quest-header">
+            <span class="quest-category mono" id="quest-category-label">ABS // TIER 1 DIRECTIVE</span>
+            <span class="quest-equipment mono" id="quest-equipment-label">BODYWEIGHT</span>
+          </div>
+
+          <h2 class="quest-directive" id="quest-directive-text">
+            Loading directive...
+          </h2>
+
+          <p class="quest-notes" id="quest-notes-text">
+            Maintain strict form and controlled tempo throughout every repetition.
+          </p>
+
+          <!-- Optional Form Video Drawer -->
+          <div class="video-drawer">
+            <button type="button" class="video-toggle-btn mono" id="video-toggle-btn" aria-expanded="false">
+              + WATCH FORM CLIP
+            </button>
+            <div class="video-frame-wrap" id="video-frame-wrap" hidden>
+              <iframe
+                id="quest-video-iframe"
+                title="Exercise Form Demonstration"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </div>
+
+          <div class="quest-reward-bar">
+            <span class="reward-label">COMPLETION YIELD</span>
+            <span class="reward-value mono" id="quest-reward-text">+12 CURSED ENERGY</span>
+          </div>
+
+          <!-- Strictly 2 CTAs Max -->
+          <div class="cta-group">
+            <button class="btn btn-secondary" id="reroll-btn">Reroll Directive</button>
+            <button class="btn btn-primary" id="complete-btn">Complete Directive</button>
+          </div>
+        </section>
+
+        <!-- Rebirth Panel (Only visible at Level 50) -->
+        <section class="rebirth-panel" id="rebirth-panel" hidden>
+          <div class="rebirth-content">
+            <h3>Maximum Level Reached — Binding Vow Available</h3>
+            <p>You have reached Special Grade (Level 50). Enter a Binding Vow to reset your level to 0, unlock harder volume multipliers across all 250 directives, and permanently increase your Rebirth rank.</p>
+          </div>
+          <button class="btn btn-primary" id="rebirth-btn">Initiate Rebirth</button>
+        </section>
       </div>
 
-      <h2 class="quest-directive" id="quest-directive-text">
-        Loading directive...
-      </h2>
-
-      <p class="quest-notes" id="quest-notes-text">
-        Maintain strict form and controlled tempo throughout every repetition.
-      </p>
-
-      <!-- Optional Form Video Drawer -->
-      <div class="video-drawer">
-        <button type="button" class="video-toggle-btn mono" id="video-toggle-btn" aria-expanded="false">
-          + WATCH FORM CLIP
-        </button>
-        <div class="video-frame-wrap" id="video-frame-wrap" hidden>
-          <iframe
-            id="quest-video-iframe"
-            title="Exercise Form Demonstration"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
+      <!-- Side Motivation Panel -->
+      <aside class="motivation-panel" aria-label="Sorcerer Motivation">
+        <div class="motivation-header">
+          <span class="label mono">SORCERER DRIVE</span>
+          <div class="motivation-controls">
+            <button type="button" class="cycle-photo-btn mono" id="toggle-auto-btn">PAUSE</button>
+            <button type="button" class="cycle-photo-btn mono" id="toggle-picker-btn" aria-expanded="false">POOL</button>
+          </div>
         </div>
-      </div>
 
-      <div class="quest-reward-bar">
-        <span class="reward-label">COMPLETION YIELD</span>
-        <span class="reward-value mono" id="quest-reward-text">+12 CURSED ENERGY</span>
-      </div>
+        <div class="motivation-frame">
+          <img
+            id="motivation-img"
+            src="https://i.pinimg.com/736x/4c/43/33/4c43335fb3501af7b97f5b91caca7b3b.jpg"
+            alt="Jujutsu Kaisen training motivation artwork">
+        </div>
 
-      <!-- Strictly 2 CTAs Max -->
-      <div class="cta-group">
-        <button class="btn btn-secondary" id="reroll-btn">Reroll Directive</button>
-        <button class="btn btn-primary" id="complete-btn">Complete Directive</button>
-      </div>
-    </section>
+        <div class="photo-picker" id="photo-picker" hidden>
+          <div class="picker-actions">
+            <button type="button" class="picker-mini-btn mono" id="select-all-photos-btn">ALL</button>
+            <button type="button" class="picker-mini-btn mono" id="select-new-photos-btn">NEW 7</button>
+            <button type="button" class="picker-mini-btn mono" id="select-first-photos-btn">FIRST 11</button>
+          </div>
+          <div class="picker-list" id="picker-list"></div>
+        </div>
 
-    <!-- Rebirth Panel (Only visible at Level 50) -->
-    <section class="rebirth-panel" id="rebirth-panel" hidden>
-      <div class="rebirth-content">
-        <h3>Maximum Level Reached — Binding Vow Available</h3>
-        <p>You have reached Special Grade (Level 50). Enter a Binding Vow to reset your level to 0, unlock harder volume multipliers across all 250 directives, and permanently increase your Rebirth rank.</p>
-      </div>
-      <button class="btn btn-primary" id="rebirth-btn">Initiate Rebirth</button>
-    </section>
+        <p class="motivation-quote" id="motivation-quote">
+          Lock in your stance. Every controlled rep builds Cursed Energy output.
+        </p>
+        <div class="motivation-footer">
+          <span class="mono muted" id="motivation-status">AUTO • 8S</span>
+          <span class="motivation-counter mono" id="motivation-counter">01 / 18</span>
+        </div>
+      </aside>
+    </div>
 
     <!-- Drop Chances Footer Table (Immersion) -->
     <section class="drop-rates-section">
@@ -146,7 +186,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span class="muted">Equipment Pool: Barbell, Resistance Bands, Bodyweight</span>
+      <span class="muted">Autosave active in browser • Barbell, Resistance Bands, Bodyweight</span>
       <button class="text-reset-btn" id="reset-progress-btn">Reset Save Data</button>
     </div>
   </footer>
